@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Jihan ❤️</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome & Google Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-pink-50 font-[Poppins] overflow-x-hidden select-none">
+
+    <!-- ================= MUSIK ================= -->
+    <audio id="music" preload="auto"></audio>
+
+    <!-- ================= OPENING ================= -->
+    <section id="opening" class="fixed inset-0 bg-gradient-to-br from-pink-400 to-purple-500 flex flex-col justify-center items-center z-[1000] px-4">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white animate-bounce text-center">
+            🎂 Happy Birthday 🎂
+        </h1>
+        <p class="text-white text-lg md:text-xl mt-6 text-center">
+            Ada kejutan kecil untukmu ❤️
+        </p>
+        <button onclick="startBirthday()" class="mt-10 bg-white text-pink-600 px-10 py-4 rounded-full text-xl font-bold shadow-2xl hover:scale-105 active:scale-95 transition-all touch-manipulation">
+            🎁 Buka Kejutan
+        </button>
+    </section>
+
+    <!-- ================= HERO ================= -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 py-12">
+        <img src="foto kenangan.jpeg" class="w-56 h-56 md:w-72 md:h-72 rounded-full object-cover border-8 border-white shadow-2xl hero-img">
+        
+        <h1 class="text-4xl md:text-6xl font-extrabold text-pink-600 mt-8">
+            Selamat Ulang Tahun
+        </h1>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-pink-500">
+            Jihan ❤️
+        </h2>
+
+        <p id="typingText" class="max-w-3xl text-gray-600 mt-6 text-base md:text-lg leading-relaxed min-h-[60px]">
+        </p>
+
+        <div class="flex gap-4 mt-8 flex-wrap justify-center">
+            <button onclick="playMusic()" class="bg-pink-500 text-white px-8 py-3 rounded-full font-semibold shadow-md hover:bg-pink-600 active:scale-95 touch-manipulation">
+                🎵 Putar Musik
+            </button>
+            <button onclick="pauseMusic()" class="bg-red-500 text-white px-8 py-3 rounded-full font-semibold shadow-md hover:bg-red-600 active:scale-95 touch-manipulation">
+                ⏸ Pause
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= PLAYLIST ================= -->
+    <section class="py-16 bg-pink-100 text-center px-4">
+        <h2 class="text-3xl md:text-5xl font-bold text-pink-600">
+            🎵 Birthday Playlist
+        </h2>
+
+        <p id="songTitle" class="text-lg md:text-xl font-semibold mt-4 text-gray-700">
+            🎂 Happy Birthday
+        </p>
+
+        <div class="flex justify-center gap-2 md:gap-3 mt-6 flex-wrap">
+            <button onclick="previousSong()" class="bg-purple-500 text-white px-5 py-3 rounded-full font-medium shadow active:scale-95 touch-manipulation">
+                ⏮ Prev
+            </button>
+            <button onclick="playMusic()" class="bg-pink-500 text-white px-5 py-3 rounded-full font-medium shadow active:scale-95 touch-manipulation">
+                ▶ Play
+            </button>
+            <button onclick="pauseMusic()" class="bg-yellow-500 text-white px-5 py-3 rounded-full font-medium shadow active:scale-95 touch-manipulation">
+                ⏸ Pause
+            </button>
+            <button onclick="nextSong()" class="bg-green-500 text-white px-5 py-3 rounded-full font-medium shadow active:scale-95 touch-manipulation">
+                ⏭ Next
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= COUNTDOWN ================= -->
+    <section class="py-16 bg-pink-200 text-center px-4">
+        <h2 class="text-3xl md:text-5xl font-bold text-pink-700">
+            ⏳ Menuju Hari Spesial
+        </h2>
+
+        <div class="flex justify-center gap-3 md:gap-4 mt-8 flex-wrap">
+            <div class="bg-white p-5 md:p-6 rounded-3xl shadow-xl min-w-[80px] md:min-w-[90px]">
+                <h3 id="days" class="text-2xl md:text-4xl font-bold text-pink-600">0</h3>
+                <p class="text-gray-500 text-xs md:text-base">Hari</p>
+            </div>
+            <div class="bg-white p-5 md:p-6 rounded-3xl shadow-xl min-w-[80px] md:min-w-[90px]">
+                <h3 id="hours" class="text-2xl md:text-4xl font-bold text-pink-600">0</h3>
+                <p class="text-gray-500 text-xs md:text-base">Jam</p>
+            </div>
+            <div class="bg-white p-5 md:p-6 rounded-3xl shadow-xl min-w-[80px] md:min-w-[90px]">
+                <h3 id="minutes" class="text-2xl md:text-4xl font-bold text-pink-600">0</h3>
+                <p class="text-gray-500 text-xs md:text-base">Menit</p>
+            </div>
+            <div class="bg-white p-5 md:p-6 rounded-3xl shadow-xl min-w-[80px] md:min-w-[90px]">
+                <h3 id="seconds" class="text-2xl md:text-4xl font-bold text-pink-600">0</h3>
+                <p class="text-gray-500 text-xs md:text-base">Detik</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GALERI FOTO ================= -->
+    <section class="py-16 bg-white">
+        <h2 class="text-center text-3xl md:text-5xl font-bold text-pink-600">
+            📸 Galeri Kenangan
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-8 max-w-6xl mx-auto mt-10 px-4">
+            <img src="foto kenangan.png.png" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto11.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto16.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto12.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto13.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto19.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto17.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto15.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto7.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto2.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto3.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto4.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto5.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto6.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto8.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto10.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto14.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto20.png.png" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+            <img src="foto21.png.jpeg" class="rounded-2xl md:rounded-3xl shadow-lg w-full h-48 md:h-72 object-cover">
+        </div>
+    </section>
+
+    <!-- ================= VIDEO KENANGAN ================= -->
+    <section class="py-16 bg-pink-100">
+        <h2 class="text-center text-3xl md:text-5xl font-bold text-pink-600">
+            🎥 Video Kenangan
+        </h2>
+
+        <div class="max-w-4xl mx-auto mt-8 px-4 space-y-6">
+            <div class="rounded-2xl md:rounded-3xl overflow-hidden shadow-xl">
+                <video controls class="w-full">
+                    <source src="vidio1.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung video.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KUE ULANG TAHUN ================= -->
+    <section class="py-16 bg-white text-center px-4">
+        <h2 class="text-3xl md:text-5xl font-bold text-pink-600">
+            🎂 Kue Ulang Tahun
+        </h2>
+
+        <div class="text-7xl md:text-9xl mt-6 cake">
+            🎂
+        </div>
+
+        <button onclick="blowCandle()" class="mt-6 bg-pink-500 text-white px-10 py-4 rounded-full text-lg font-bold shadow-lg active:scale-95 touch-manipulation">
+            🕯 Tiup Lilin
+        </button>
+
+        <h3 id="candleText" class="hidden text-xl md:text-3xl font-bold text-pink-600 mt-6 px-2">
+            ✨ Selamat Ulang Tahun Jihan Fahrina Edward ✨
+        </h3>
+    </section>
+
+    <!-- ================= SURAT ================= -->
+    <section class="py-16 bg-pink-50 text-center px-4">
+        <h2 class="text-3xl md:text-5xl font-bold text-pink-600">
+            💌 Surat Untukmu
+        </h2>
+
+        <button onclick="showLetter()" class="mt-6 bg-pink-500 text-white px-10 py-4 rounded-full text-lg font-bold shadow-lg active:scale-95 touch-manipulation">
+            Buka Surat
+        </button>
+
+        <div id="letter" class="hidden max-w-3xl mx-auto mt-8 bg-white p-6 md:p-10 rounded-3xl shadow-xl text-left border border-pink-100">
+            <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                Selamat ulang tahun Jihan Fahrina Edward ❤️
+                <br><br>
+                Semoga di usia yang baru ini selalu diberikan kesehatan, kebahagiaan, umur yang panjang, rezeki yang melimpah, dan segala impian yang kamu harapkan dapat tercapai.
+                <br><br>
+                Tetap menjadi pribadi yang kuat, baik hati, dan selalu memberikan senyuman terbaik.
+                <br><br>
+                Semoga perjalanan hidupmu selalu dipenuhi dengan hal-hal indah dan orang-orang yang menyayangimu.
+                <br><br>
+                Happy Birthday ❤️
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= HADIAH ================= -->
+    <section class="py-16 bg-pink-100 text-center px-4">
+        <h2 class="text-3xl md:text-5xl font-bold text-pink-600">
+            🎁 Hadiah
+        </h2>
+
+        <div onclick="openGift()" class="text-7xl md:text-9xl cursor-pointer mt-6 active:scale-90 transition-transform inline-block touch-manipulation">
+            🎁
+        </div>
+
+        <p id="giftText" class="hidden text-xl md:text-3xl font-bold text-pink-600 mt-6">
+            ❤️ Semoga Harimu Selalu Bahagia ❤️
+        </p>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-pink-500 text-white text-center py-8 px-4">
+        <h2 class="text-xl md:text-3xl font-bold">
+            Made With ❤️ For Jihan
+        </h2>
+        <p class="mt-2 text-pink-100 text-sm md:text-base">
+            Happy Birthday 2026
+        </p>
+    </footer>
+
+    <!-- JS Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
